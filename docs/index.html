@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://bsc-dataseed.bnbchain.org https://bsc-rpc.publicnode.com; base-uri 'none'; form-action 'none'; object-src 'none';">
+  <title>AnomaSplit BNB — Shielded Group Expense Splitter on AnomaPay</title>
+  <meta name="description" content="Private bill-splitting, exact bigint minimum-flow debt simplification, atomic multi-receiver shielded payment planning, and 135-byte Base58-CRC32 PayAddress Studio on BNB Smart Chain powered by @anomaorg/anoma-app-sdk.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0d14'/%3E%3Cpath d='M16 5L26 25H6L16 5Z' fill='%23ef4444'/%3E%3Ccircle cx='16' cy='18' r='3.5' fill='%23f5b82e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">ANOMAPAY x BNB CHAIN</span>
+        <h1>AnomaSplit BNB</h1>
+      </div>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#planner">Split Planner</a>
+        <a href="#payaddress">PayAddress Studio</a>
+        <a href="#privacy">Privacy Model</a>
+        <a href="#verification">Live BSC Proof</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">HackQuest BNB Privacy Hackathon &middot; AnomaPay Track</p>
+        <h2>Split group bills privately in one atomic shielded batch.</h2>
+        <p class="lead">
+          Public ERC-20 bill splitting exposes every teammate's wallet address, exact share, and social graph forever on BscScan.
+          <strong>AnomaSplit BNB</strong> collapses N-way group expenses via exact integer minimum-flow netting into
+          <strong>multi-receiver AnomaPay shielded transfers</strong> powered by the official
+          <code>@anomaorg/anoma-app-sdk@2.0.1</code> (Rust WASM ARM) on BNB Smart Chain (<code>chainId: 56</code>).
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#planner">Launch Split Planner</a>
+          <button type="button" class="btn btn-secondary" id="reprobeBscBtn">Re-Verify BSC Mainnet RPC</button>
+        </div>
+        <p class="status-line" id="rpcLiveStatus" role="status" aria-live="polite">
+          Loading verified BNB Smart Chain &amp; Rust WASM audit receipt...
+        </p>
+      </div>
+
+      <div class="hero-metrics" aria-label="Verified protocol telemetry">
+        <article class="metric-card">
+          <span class="metric-label">BNB Chain Block</span>
+          <strong class="metric-value" id="heroBlock">--</strong>
+          <span class="metric-sub mono-wrap" id="heroRpc">chainId: 56</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Anoma Forwarder</span>
+          <strong class="metric-value" id="heroForwarderStatus">--</strong>
+          <span class="metric-sub mono-wrap">0xee4b283fA62AE445DcfDf9a34a7569a8Bc6Ba7D5</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Rust WASM SDK</span>
+          <strong class="metric-value" id="heroWasmStatus">--</strong>
+          <span class="metric-sub mono-wrap">@anomaorg/anoma-app-sdk@2.0.1</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Flagship Edge Drop</span>
+          <strong class="metric-value" id="heroReduction">--</strong>
+          <span class="metric-sub" id="heroReductionSub">Naive BSC vs Atomic Shielded</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="planner" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="section-tag">1. Exact BigInt Minimum-Flow &amp; Multi-Receiver Planner</p>
+          <h3>Interactive Shielded Group Split Simulator</h3>
+        </div>
+        <div class="preset-bar" role="group" aria-label="Scenario presets">
+          <button type="button" class="btn btn-chip is-active" data-preset="hackathon">BNB Hackathon (5)</button>
+          <button type="button" class="btn btn-chip" data-preset="retreat">Builders Retreat (4)</button>
+          <button type="button" class="btn btn-chip" data-preset="grants">DAO Micro-Grants (4)</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <span class="kpi-label">Total Group Spend</span>
+          <strong class="kpi-num" id="simTotalSpend">$0.00</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Naive Public BSC Transfers</span>
+          <strong class="kpi-num warn" id="simNaiveCount">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Simplified Minimum-Flow Legs</span>
+          <strong class="kpi-num" id="simLegCount">0</strong>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Atomic Shielded Batches</span>
+          <strong class="kpi-num good" id="simBatchCount">0</strong>
+        </div>
+      </div>
+
+      <div class="split-layout">
+        <div class="subpanel">
+          <h4>Add Shared Expense (Exact Integer Micro-Units)</h4>
+          <form id="expenseForm" class="form-grid" novalidate>
+            <label class="field field-wide">
+              <span>Description</span>
+              <input id="expDesc" type="text" maxlength="60" placeholder="Team dinner or RPC bill" required>
+            </label>
+            <label class="field">
+              <span>Paid By</span>
+              <select id="expPayer"></select>
+            </label>
+            <label class="field">
+              <span>Amount</span>
+              <input id="expAmount" type="text" inputmode="decimal" placeholder="120.00" required>
+            </label>
+            <label class="field">
+              <span>BSC Stablecoin</span>
+              <select id="expToken">
+                <option value="USDC">USDC (BSC 18d)</option>
+                <option value="USDT">USDT (BSC 18d)</option>
+              </select>
+            </label>
+            <div class="field field-action">
+              <button type="submit" class="btn btn-primary btn-full">Add Expense</button>
+            </div>
+          </form>
+          <div class="participants-row" id="participantCheckboxes" aria-label="Expense participants"></div>
+          <p class="form-feedback" id="expenseFeedback" role="alert"></p>
+
+          <h4 class="mt-lg">Recorded Group Expenses</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Expense</th>
+                  <th>Payer</th>
+                  <th>Split Across</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subpanel">
+          <h4>Atomic Multi-Receiver AnomaPay Shielded Batches</h4>
+          <p class="muted">
+            Each debtor signs <strong>1 atomic multi-receiver ARM action</strong> via
+            <code>ParametersDraftResolver.addReceiver(...)</code> + <code>PayloadBuilder.withAuthorization(...)</code>
+            instead of leaking separate public ERC-20 transfers.
+          </p>
+          <div id="atomicBatchesContainer" class="batch-list"></div>
+
+          <h4 class="mt-lg">Member Net Balances (Conservation Sum = 0.00)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th class="num">Paid</th>
+                  <th class="num">Owed</th>
+                  <th class="num">Net</th>
+                </tr>
+              </thead>
+              <tbody id="balanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="payaddress" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="section-tag">2. Cryptographic Integrity &amp; 4-Key Architecture</p>
+          <h3>135-Byte Base58-CRC32 PayAddress Studio</h3>
+        </div>
+        <div class="preset-bar">
+          <button type="button" class="btn btn-chip" id="loadVerifiedAddrBtn">Load Verified SDK Address</button>
+          <button type="button" class="btn btn-secondary" id="tamperAddrBtn">Simulate 1-Char Typo Tamper</button>
+        </div>
+      </div>
+
+      <p class="muted">
+        Every AnomaPay PayAddress packs <strong>4 distinct public cryptographic keys + 4-byte IEEE CRC32 checksum = 135 raw bytes</strong>
+        encoded in Base58. Private spending and nullifier keys never appear in a PayAddress or payment request link.
+      </p>
+
+      <div class="address-input-row">
+        <label class="field field-grow">
+          <span>AnomaPay Base58 PayAddress (Inspect &amp; Verify CRC32 Locally)</span>
+          <input id="payAddressInput" type="text" spellcheck="false" autocomplete="off" placeholder="Paste 135-byte Base58 PayAddress...">
+        </label>
+        <div class="field field-action">
+          <button type="button" class="btn btn-primary" id="inspectAddrBtn">Verify CRC32</button>
+        </div>
+      </div>
+
+      <div id="payAddressVerdict" class="verdict-banner" role="status" aria-live="polite"></div>
+
+      <div class="anatomy-grid" id="payAddressAnatomy">
+        <article class="anatomy-card">
+          <span class="anatomy-tag">Bytes 0..32 (33 B)</span>
+          <h4>Authority Public Key</h4>
+          <p class="muted">Compressed secp256k1 verifying key authorizing shielded spends.</p>
+          <p class="mono-wrap key-hex" id="keyAuthority">--</p>
+        </article>
+        <article class="anatomy-card">
+          <span class="anatomy-tag">Bytes 33..65 (33 B)</span>
+          <h4>Discovery Public Key</h4>
+          <p class="muted">Allows recipient client to detect incoming shielded notes.</p>
+          <p class="mono-wrap key-hex" id="keyDiscovery">--</p>
+        </article>
+        <article class="anatomy-card">
+          <span class="anatomy-tag">Bytes 66..98 (33 B)</span>
+          <h4>Encryption Public Key</h4>
+          <p class="muted">Encrypts note ciphertexts so only the intended receiver decrypts them.</p>
+          <p class="mono-wrap key-hex" id="keyEncryption">--</p>
+        </article>
+        <article class="anatomy-card">
+          <span class="anatomy-tag">Bytes 99..130 (32 B)</span>
+          <h4>Nullifier Commitment</h4>
+          <p class="muted">Commitment to nullifier key without revealing spend-nullification secret.</p>
+          <p class="mono-wrap key-hex" id="keyNullifier">--</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="privacy" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="section-tag">3. Transparent Security Analysis</p>
+          <h3>Public BscScan vs. AnomaPay Shielded Pool &amp; Trust Boundaries</h3>
+        </div>
+      </div>
+
+      <div class="diff-grid">
+        <article class="diff-card diff-public">
+          <h4>Public BNB Chain ERC-20 Split</h4>
+          <ul id="publicExposureList"></ul>
+        </article>
+        <article class="diff-card diff-shielded">
+          <h4>AnomaSplit BNB on AnomaPay</h4>
+          <ul id="shieldedHiddenList"></ul>
+        </article>
+        <article class="diff-card diff-trust">
+          <h4>Honest Entry/Exit &amp; Proving Service Model</h4>
+          <ul id="trustBoundaryList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="verification" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="section-tag">4. Reproducible Cryptographic Proof</p>
+          <h3>Live BNB Smart Chain (56) &amp; Rust WASM Verification Receipt</h3>
+        </div>
+        <span class="badge-verified" id="receiptTimestampBadge">Verified</span>
+      </div>
+
+      <div class="contracts-grid" id="verifiedContractsGrid"></div>
+
+      <div class="receipt-summary-grid">
+        <article class="subpanel">
+          <h4>Executed Multi-Receiver Rust WASM Batches (Flagship Proof)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Debtor</th>
+                  <th class="num">Receivers</th>
+                  <th class="num">Amount</th>
+                  <th class="num">Consumed / Created</th>
+                  <th>Auth Sig</th>
+                </tr>
+              </thead>
+              <tbody id="receiptBatchTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="subpanel">
+          <h4>Receipt Integrity &amp; Zero-Secret Vault Checks</h4>
+          <dl class="meta-dl" id="receiptMetaList"></dl>
+        </article>
+      </div>
+
+      <details class="raw-details">
+        <summary>Inspect Signed JSON Verification Receipt (<code>docs/data/verified_anomasplit_receipt.json</code>)</summary>
+        <pre class="code-block" id="rawReceiptJson">Loading receipt JSON...</pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>AnomaSplit BNB v1.0.0</strong> &middot; MIT License &middot; Built for HackQuest BNB Privacy Hackathon (AnomaPay Track).
+      </p>
+      <p class="muted">
+        Non-custodial planning studio. Zero private keys transmitted. Entry/exit privacy boundaries documented transparently.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

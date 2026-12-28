@@ -1,0 +1,182 @@
+{
+  "project": "AnomaSplit BNB",
+  "version": "1.0.0",
+  "track": "HackQuest BNB Privacy Hackathon - AnomaPay (Onchain Privacy Made Easy)",
+  "sdkPackage": "@anomaorg/anoma-app-sdk@2.0.1 (+ @anomaorg/arm-bindings@2.0.0 Rust WASM)",
+  "generatedAtVn": "2026-12-28 17:12:04 gio VN (+07:00)",
+  "onchainVerification": {
+    "rpcEndpoint": "https://bsc-dataseed.bnbchain.org",
+    "chainId": 56,
+    "latestBlockNumber": "141965826",
+    "contracts": [
+      {
+        "label": "Anoma GenericCallForwarder (BSC Mainnet)",
+        "address": "0xee4b283fA62AE445DcfDf9a34a7569a8Bc6Ba7D5",
+        "deployed": true,
+        "bytecodeBytes": 3793,
+        "bytecodeSha256Prefix": "83b003c23961f2a0"
+      },
+      {
+        "label": "BNB Chain USDC (Binance-Peg)",
+        "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+        "deployed": true,
+        "bytecodeBytes": 1596,
+        "bytecodeSha256Prefix": "94c7b756568b9fcb",
+        "onchainSymbol": "USDC",
+        "onchainDecimals": 18
+      },
+      {
+        "label": "BNB Chain USDT (BSC-USD)",
+        "address": "0x55d398326f99059fF775485246999027B3197955",
+        "deployed": true,
+        "bytecodeBytes": 4413,
+        "bytecodeSha256Prefix": "a5a6d887c581c25c",
+        "onchainSymbol": "USDT",
+        "onchainDecimals": 18
+      }
+    ]
+  },
+  "sdkWasmVerification": {
+    "armBindingsWasmInitialized": true,
+    "payAddressRawBytes": 135,
+    "payAddressCrc32Valid": true,
+    "tamperedPayAddressRejected": true,
+    "sampleMintActionTreeRoot": "93ee464d9d71bb9dfd06651feaa1181447d0410200af43da6469262ce6ab22e4",
+    "aesVaultRoundTripVerified": true,
+    "encryptedVaultHexBytes": 116,
+    "paymentRequestLinkVerified": true,
+    "samplePaymentRequestUri": "anomasplit://pay?payAddress=38oPz7w3ntJ7KmZKJF8iQEUxTpjrqcmfaSu7hBDRYZAEYZ7fnC7kSPAUozF1q3fbuVW9HSHfR7LZK3N1BvpThPomdjNKBbHKBArxRbPtHod7Emga1fwAMsUqissZLZcXnAEATR9m3KJshddnbHK4VE67iyiNbwdNvXnn4MaeLuKGEBWRjk1341C5&token=USDC&amount=234.00&chainId=56&memo=BNB+Hackathon+Team+Split"
+  },
+  "flagshipScenario": {
+    "scenarioName": "BNB Hackathon 5-Member Team Expense Split",
+    "tokenSymbol": "USDC",
+    "memberCount": 5,
+    "expenseCount": 4,
+    "totalSpendFormatted": "1260.00 USDC",
+    "naivePairwiseTransfers": 14,
+    "simplifiedSettlementLegs": 4,
+    "atomicShieldedBatches": 3,
+    "transferCountReductionPct": 78.57,
+    "conservationSumZero": true,
+    "members": [
+      {
+        "id": "linh",
+        "displayName": "Linh (Protocol Eng)",
+        "payAddress": "38oPz7w3ntJ7KmZKJF8iQEUxTpjrqcmfaSu7hBDRYZAEYZ7fnC7kSPAUozF1q3fbuVW9HSHfR7LZK3N1BvpThPomdjNKBbHKBArxRbPtHod7Emga1fwAMsUqissZLZcXnAEATR9m3KJshddnbHK4VE67iyiNbwdNvXnn4MaeLuKGEBWRjk1341C5",
+        "paidFormatted": "690.00 USDC",
+        "owedFormatted": "264.00 USDC",
+        "netFormatted": "426.00 USDC"
+      },
+      {
+        "id": "minh",
+        "displayName": "Minh (ZK Circuits)",
+        "payAddress": "3t1MvJuGG1jfmjfp2NzdbMFu9Lt3p1HgfQ62yVkXU1VoStdmBXkaVZCKBMhNnMVxPXH4b1pmFSy5sqSdd3hEwW4CMWvRH2baBZVnbf8ZKRfnnrpUpWZTBGW53ZXfeMtMauKiBnE7q1C2MMCjoCtxw6ZyKbkPtHsxVmNjV9eSysPS7APqDopikLwP",
+        "paidFormatted": "420.00 USDC",
+        "owedFormatted": "264.00 USDC",
+        "netFormatted": "156.00 USDC"
+      },
+      {
+        "id": "an",
+        "displayName": "An (Frontend UI)",
+        "payAddress": "4JMof7sjayki9DJKWDByDcUJ3dpW5fjND38B25jZni5qLee1ppbNFQ9j6or81Qe4mhE1wJrj2JmJdTzNQGahQ3Z5YLXW3Loz6iTnZvXqRMCeVygEHgF2C3ZeY2WuCEiEqXin48Zr9KhhxJoeLUHPWYnauDc4R8YCcwUiMb2hr9bWsdx9mTQhx3vj",
+        "paidFormatted": "150.00 USDC",
+        "owedFormatted": "264.00 USDC",
+        "netFormatted": "-114.00 USDC"
+      },
+      {
+        "id": "khoa",
+        "displayName": "Khoa (Security Audit)",
+        "payAddress": "4KsRw1VHDp9L5CwmYeZCSyreMizJ921nbXVsnMKJGCPVYnk8UeBC7x1CPmF7TRZEbYmGThpfQiBFSaGPFxuCuDnVQBG51fjJxjKAVuQ2ZLpa9EquQuuionnXgKAiuiB7k5oZX8DCogehGrMZEvuyBwEnNKZTSV4cVbviNgMeKfZRaHvHccay2eny",
+        "paidFormatted": "0.00 USDC",
+        "owedFormatted": "234.00 USDC",
+        "netFormatted": "-234.00 USDC"
+      },
+      {
+        "id": "vy",
+        "displayName": "Vy (DevRel & Demo)",
+        "payAddress": "3JKsZk62tuKJevGYkkUT5g2951EUzksKteQNm3RbkEhzfG7FiGcLFPG3j9kJCbY5S9ruU9oiaKCU8GgsnvzkrkSW1Px1XSkdDgVAYYST66qCv4nEy5aWHqFk1ucjwtT2gpEZ2XRgTpthKyAMvMrFvEQ6gtjoDiGr2n2Dtx3SMp6ssaYjRuLahtxZ",
+        "paidFormatted": "0.00 USDC",
+        "owedFormatted": "234.00 USDC",
+        "netFormatted": "-234.00 USDC"
+      }
+    ],
+    "settlementLegs": [
+      {
+        "from": "Khoa (Security Audit)",
+        "to": "Linh (Protocol Eng)",
+        "amountFormatted": "234.00 USDC"
+      },
+      {
+        "from": "Vy (DevRel & Demo)",
+        "to": "Linh (Protocol Eng)",
+        "amountFormatted": "192.00 USDC"
+      },
+      {
+        "from": "An (Frontend UI)",
+        "to": "Minh (ZK Circuits)",
+        "amountFormatted": "114.00 USDC"
+      },
+      {
+        "from": "Vy (DevRel & Demo)",
+        "to": "Minh (ZK Circuits)",
+        "amountFormatted": "42.00 USDC"
+      }
+    ],
+    "executedShieldedBatches": [
+      {
+        "debtor": "Khoa (Security Audit)",
+        "receiverCount": 1,
+        "totalTransferFormatted": "234.00 USDC",
+        "consumedNoteCount": 1,
+        "createdNoteCount": 2,
+        "ownedChangeNoteCount": 1,
+        "receiverNoteCount": 1,
+        "exactMatchNoChange": false,
+        "authorizationSignaturePresent": true,
+        "payloadSha256": "f39efefec5d7286f777c0d8b844664975849f3060d67caa68ac048571e0782b6"
+      },
+      {
+        "debtor": "Vy (DevRel & Demo)",
+        "receiverCount": 2,
+        "totalTransferFormatted": "234.00 USDC",
+        "consumedNoteCount": 1,
+        "createdNoteCount": 3,
+        "ownedChangeNoteCount": 1,
+        "receiverNoteCount": 2,
+        "exactMatchNoChange": false,
+        "authorizationSignaturePresent": true,
+        "payloadSha256": "d65a3f69a10c701340192a3437290008d64d334d473ab85265aedeae86f3d589"
+      },
+      {
+        "debtor": "An (Frontend UI)",
+        "receiverCount": 1,
+        "totalTransferFormatted": "114.00 USDC",
+        "consumedNoteCount": 1,
+        "createdNoteCount": 2,
+        "ownedChangeNoteCount": 1,
+        "receiverNoteCount": 1,
+        "exactMatchNoChange": false,
+        "authorizationSignaturePresent": true,
+        "payloadSha256": "cd1eb81e3645a263419c5b42c2d7266e6a36f7cc97f682355a722cc201ddc4e8"
+      }
+    ]
+  },
+  "privacyAndTrustModel": {
+    "publicBscExposureFields": [
+      "Every payer & recipient EVM wallet address linked forever on BscScan",
+      "Exact ERC-20 token contract & per-member split amounts visible in Transfer logs",
+      "Group social graph & timing correlation exposed across pairwise transactions"
+    ],
+    "anomaShieldedHiddenFields": [
+      "Shielded sender identity (consumed note nullifier unlinkable to deposit)",
+      "Shielded receiver identities across all multi-receiver split legs",
+      "Token type and exact split amounts hidden inside RISC0 ARM shielded resources"
+    ],
+    "honestTrustBoundaries": [
+      "Entry (shield via Permit2) and exit (unshield to public BSC wallet) remain publicly observable on BNB Smart Chain.",
+      "AnomaPay Proving Service temporarily sees unencrypted witness data during proof generation, while user Authority & Nullifier private keys never leave the client."
+    ],
+    "mainnetExecutionNote": "Live BNB Smart Chain (chainId 56) contract bytecodes and ERC-20 metadata were verified via public RPC. Multi-receiver shielded ARM payloads were built and signed locally using official @anomaorg/anoma-app-sdk@2.0.1 Rust WASM bindings without broadcasting fabricated mainnet transactions."
+  },
+  "receiptSha256": "f6170033e629226f2b086d0e30af682bcf1e9830a4dca4a1093feded403474cb"
+}
